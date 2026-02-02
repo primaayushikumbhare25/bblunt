@@ -12,11 +12,11 @@ const products = [
     size: "300ml",
     image: "https://bblunt.com/cdn/shop/files/hair-fall-shampoo_69341926-cb62-4e2d-8239-0fce759cf547.jpg?v=1734415120&width=600",
     hoverImage: "https://bblunt.com/cdn/shop/files/2_24.jpg?v=1734415120&width=600",
-    description: "Reduces Up to 93% Hair Fall | Adds Shine",
+    description: "Reduces Up to 93% Hair Fall | Softens Hair & Adds Shinee",
     rating: 4.8,
     reviews: 588,
     price: 355,
-    badge: "B1G1",
+    badge: "1M+ Units Sold",
     category: "Shampoo",
   },
   {
@@ -29,7 +29,7 @@ const products = [
     rating: 4.8,
     reviews: 355,
     price: 399,
-    badge: "B1G1",
+    badge: "Best Seller",
     category: "Conditioner",
   },
   {
@@ -42,7 +42,7 @@ const products = [
     rating: 4.8,
     reviews: 312,
     price: 499,
-    badge: "B1G1",
+    badge: "Limited stock",
     category: "Hair Spray",
   },
   {
@@ -55,9 +55,10 @@ const products = [
     rating: 4.7,
     reviews: 282,
     price: 499,
-    badge: "B1G1",
+    badge: "Only 99 units left",
     category: "Hair Mask",
   },
+
 ];
 
 const FeaturedProducts = () => {
@@ -118,7 +119,7 @@ const FeaturedProducts = () => {
 
             <motion.div
               key={product.id}
-              className="product-card"
+              className="product-card1"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.1 }}
@@ -130,10 +131,10 @@ const FeaturedProducts = () => {
               <div className="product-image-box">
 
                 {product.badge && (
-                  <span className="badge">{product.badge}</span>
+                  <span className="badge1">{product.badge}</span>
                 )}
 
-                <span className="size-badge">{product.size}</span>
+                
 
                 <button
                   className="wishlist-btn"
@@ -163,7 +164,7 @@ const FeaturedProducts = () => {
               {/* CONTENT */}
               <div className="product-content">
 
-                <span className="category-text">
+                <span className="category-text1">
                   {product.category}
                 </span>
 
@@ -176,20 +177,20 @@ const FeaturedProducts = () => {
                     <Star size={14} />
                     <span>{product.rating}</span>
                   </div>
-                  <span className="reviews">
+                  <span className="reviews1">
                     | {product.reviews} reviews
                   </span>
                 </div>
 
-                <div className="price-row">
+                <div className="price-row1">
                   <span className="price">₹{product.price}</span>
 
                   <motion.button
-                    className="add-btn"
+                    className="add-btn1"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                   >
-                    <ShoppingCart size={14} />
+                    
                     Add
                   </motion.button>
                 </div>

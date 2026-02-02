@@ -14,12 +14,12 @@ const products = [
     rating: 4.8,
     reviews: 493,
     price: 399,
-    badge: "B1G1",
+    badge: "Only Limited Stock",
     category: "Shampoo",
   },
   {
     id: 6,
-    name: "High Shine Conditioning Hair Colour - Dark Brown",
+    name: "High Shine Conditioning Hair",
     size: "130g",
     image: "https://bblunt.com/cdn/shop/files/1FOP_1.jpg?v=1753438944&width=600",
     hoverImage: "https://bblunt.com/cdn/shop/files/3FOPwithKM.jpg?v=1753439356&width=600",
@@ -27,7 +27,7 @@ const products = [
     rating: 4.6,
     reviews: 94,
     price: 399,
-    badge: "B1G1",
+    badge: "only 99 Units Left",
     category: "Hair Colour",
   },
   {
@@ -40,7 +40,7 @@ const products = [
     rating: 4.8,
     reviews: 164,
     price: 599,
-    badge: "B1G1",
+    badge: "Limited Stock",
     category: "Hair Spray",
   },
   {
@@ -81,220 +81,211 @@ const FeaturedProducts2 = () => {
   };
 
   return (
-    <section className="featured-section2" ref={ref}>
-      <div className="featured-container">
-        
-        {/* TITLE */}
+    <section className="fp2-section" ref={ref}>
+  <div className="fp2-container">
+
+    {/* TITLE */}
+    <motion.div className="fp2-header">
+      <h2>
+        For <span>Hair Fall Control</span>
+      </h2>
+    </motion.div>
+
+    {/* PRODUCTS GRID */}
+    <div className="fp2-grid">
+
+      {filteredProducts.map((product, index) => (
+
         <motion.div
-          className="featured-header"
-        //   initial={{ opacity: 0, y: 20 }}
-        //   animate={isInView ? { opacity: 1, y: 0 } : {}}
+          key={product.id}
+          className="fp2-card"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ delay: index * 0.1 }}
+          onMouseEnter={() => setHoveredId(product.id)}
+          onMouseLeave={() => setHoveredId(null)}
         >
-          <h2>
-            For <span>Hair Fall Control</span>
-          </h2>
+
+          {/* IMAGE */}
+          <div className="fp2-image-box">
+
+            {product.badge && (
+              <span className="fp2-badge">{product.badge}</span>
+            )}
+
+
+            {/* <button
+              className="fp2-wishlist-btn"
+              onClick={() => toggleWishlist(product.id)}
+            >
+              <Heart
+                size={16}
+                className={
+                  wishlist.includes(product.id)
+                    ? "fp2-wish-active"
+                    : "fp2-wish-normal"
+                }
+              />
+            </button> */}
+
+            <motion.img
+              src={
+                hoveredId === product.id
+                  ? product.hoverImage
+                  : product.image
+              }
+              alt={product.name}
+            />
+
+          </div>
+
+          {/* CONTENT */}
+          <div className="fp2-content">
+
+            <span className="fp2-category">
+              {product.category}
+            </span>
+
+            <h3>{product.name}</h3>
+
+            <p>{product.description}</p>
+
+            <div className="fp2-rating-row">
+              <div className="fp2-rating">
+                <Star size={14} />
+                <span>{product.rating}</span>
+              </div>
+              <span className="fp2-reviews">
+                | {product.reviews} reviews
+              </span>
+            </div>
+
+            <div className="fp2-price-row">
+              <span className="fp2-price">₹{product.price}</span>
+
+              <motion.button
+                className="fp2-add-btn"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                Add
+              </motion.button>
+            </div>
+
+          </div>
 
         </motion.div>
 
-        {/* PRODUCTS GRID */}
-        <div className="products-grid">
+      ))}
 
-          {filteredProducts.map((product, index) => (
+    </div>
 
-            <motion.div
-              key={product.id}
-              className="product-card"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-              onMouseEnter={() => setHoveredId(product.id)}
-              onMouseLeave={() => setHoveredId(null)}
-            >
+  </div>
 
-              {/* IMAGE */}
-              <div className="product-image-box">
 
-                {product.badge && (
-                  <span className="badge">{product.badge}</span>
-                )}
 
-                <span className="size-badge">{product.size}</span>
+  <div className="fp2-container">
 
-                <button
-                  className="wishlist-btn"
-                  onClick={() => toggleWishlist(product.id)}
-                >
-                  <Heart
-                    size={16}
-                    className={
-                      wishlist.includes(product.id)
-                        ? "wish-active"
-                        : "wish-normal"
-                    }
-                  />
-                </button>
+    {/* TITLE */}
+    <motion.div className="fp2-header">
+      <h2>
+        For Party Ready Hair at Home
+      </h2>
+    </motion.div>
 
-                <motion.img
-                  src={
-                    hoveredId === product.id
-                      ? product.hoverImage
-                      : product.image
-                  }
-                  alt={product.name}
-                />
+    {/* PRODUCTS GRID */}
+    <div className="fp2-grid">
 
-              </div>
+      {filteredProducts.map((product, index) => (
 
-              {/* CONTENT */}
-              <div className="product-content">
-
-                <span className="category-text">
-                  {product.category}
-                </span>
-
-                <h3>{product.name}</h3>
-
-                <p>{product.description}</p>
-
-                <div className="rating-row">
-                  <div className="rating">
-                    <Star size={14} />
-                    <span>{product.rating}</span>
-                  </div>
-                  <span className="reviews">
-                    | {product.reviews} reviews
-                  </span>
-                </div>
-
-                <div className="price-row">
-                  <span className="price">₹{product.price}</span>
-
-                  <motion.button
-                    className="add-btn"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <ShoppingCart size={14} />
-                    Add
-                  </motion.button>
-                </div>
-
-              </div>
-
-            </motion.div>
-
-          ))}
-
-        </div>
-
-      </div>
-      <div className="featured-container">
-        
-        {/* TITLE */}
         <motion.div
-          className="featured-header"
-        //   initial={{ opacity: 0, y: 20 }}
-        //   animate={isInView ? { opacity: 1, y: 0 } : {}}
+          key={product.id}
+          className="fp2-card"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ delay: index * 0.1 }}
+          onMouseEnter={() => setHoveredId(product.id)}
+          onMouseLeave={() => setHoveredId(null)}
         >
-          <h2>
-            For Party Ready Hair at Home <span></span>
-          </h2>
+
+          {/* IMAGE */}
+          <div className="fp2-image-box">
+
+            {product.badge && (
+              <span className="fp2-badge">{product.badge}</span>
+            )}
+
+            {/* <button
+              className="fp2-wishlist-btn"
+              onClick={() => toggleWishlist(product.id)}
+            >
+              <Heart
+                size={16}
+                className={
+                  wishlist.includes(product.id)
+                    ? "fp2-wish-active"
+                    : "fp2-wish-normal"
+                }
+              />
+            </button> */}
+
+            <motion.img
+              src={
+                hoveredId === product.id
+                  ? product.hoverImage
+                  : product.image
+              }
+              alt={product.name}
+            />
+
+          </div>
+
+          {/* CONTENT */}
+          <div className="fp2-content">
+
+            <span className="fp2-category">
+              {product.category}
+            </span>
+
+            <h3>{product.name}</h3>
+
+            <p>{product.description}</p>
+
+            <div className="fp2-rating-row">
+              <div className="fp2-rating">
+                <Star size={14} />
+                <span>{product.rating}</span>
+              </div>
+              <span className="fp2-reviews">
+                | {product.reviews} reviews
+              </span>
+            </div>
+
+            <div className="fp2-price-row">
+              <span className="fp2-price">₹{product.price}</span>
+
+              <motion.button
+                className="fp2-add-btn"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                Add
+              </motion.button>
+            </div>
+
+          </div>
 
         </motion.div>
 
-        {/* PRODUCTS GRID */}
-        <div className="products-grid">
+      ))}
 
-          {filteredProducts.map((product, index) => (
+    </div>
 
-            <motion.div
-              key={product.id}
-              className="product-card"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-              onMouseEnter={() => setHoveredId(product.id)}
-              onMouseLeave={() => setHoveredId(null)}
-            >
+  </div>
 
-              {/* IMAGE */}
-              <div className="product-image-box">
 
-                {product.badge && (
-                  <span className="badge">{product.badge}</span>
-                )}
+</section>
 
-                <span className="size-badge">{product.size}</span>
-
-                <button
-                  className="wishlist-btn"
-                  onClick={() => toggleWishlist(product.id)}
-                >
-                  <Heart
-                    size={16}
-                    className={
-                      wishlist.includes(product.id)
-                        ? "wish-active"
-                        : "wish-normal"
-                    }
-                  />
-                </button>
-
-                <motion.img
-                  src={
-                    hoveredId === product.id
-                      ? product.hoverImage
-                      : product.image
-                  }
-                  alt={product.name}
-                />
-
-              </div>
-
-              {/* CONTENT */}
-              <div className="product-content">
-
-                <span className="category-text">
-                  {product.category}
-                </span>
-
-                <h3>{product.name}</h3>
-
-                <p>{product.description}</p>
-
-                <div className="rating-row">
-                  <div className="rating">
-                    <Star size={14} />
-                    <span>{product.rating}</span>
-                  </div>
-                  <span className="reviews">
-                    | {product.reviews} reviews
-                  </span>
-                </div>
-
-                <div className="price-row">
-                  <span className="price">₹{product.price}</span>
-
-                  <motion.button
-                    className="add-btn"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    <ShoppingCart size={14} />
-                    Add
-                  </motion.button>
-                </div>
-
-              </div>
-
-            </motion.div>
-
-          ))}
-
-        </div>
-
-      </div>
-    </section>
   );
 };
 

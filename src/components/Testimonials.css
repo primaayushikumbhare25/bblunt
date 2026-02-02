@@ -1,0 +1,121 @@
+.ts-section {
+  padding: 60px 20px;
+  background: white;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+.ts-heading {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 500;
+  margin-bottom: 50px;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.ts-heading span {
+  font-weight: 700;
+}
+
+
+.ts-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.ts-card {
+  position: relative;
+}
+
+
+.ts-card-box {
+  background: linear-gradient(180deg, #1c1c1c, #111);
+  padding: 26px;
+  border-radius: 8px;
+  min-height: 260px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+
+.ts-card-box::after {
+  content: "";
+  position: absolute;
+  bottom: -18px;
+  left: 30px;
+  border-width: 18px 18px 0 0;
+  border-style: solid;
+  border-color: #111 transparent transparent transparent;
+}
+
+
+.ts-card-box h3 {
+  font-size: 17px;
+  margin-bottom: 12px;
+}
+
+
+.ts-card-box p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #ddd;
+}
+
+
+.ts-stars {
+  margin-top: 16px;
+  color: gold;
+  font-size: 16px;
+}
+
+
+.ts-quote {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  font-size: 70px;
+  color: rgba(255, 255, 255, 0.06);
+}
+
+
+.ts-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding-left: 8px;
+}
+
+.ts-user img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid white;
+}
+
+.ts-user span {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .ts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+
+@media (max-width: 600px) {
+  .ts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ts-card-box {
+    min-height: auto;
+  }
+}

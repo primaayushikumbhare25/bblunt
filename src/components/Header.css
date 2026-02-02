@@ -2,7 +2,6 @@
   position: sticky;
   top: 0;
   background: white;
-  border-bottom: 2px solid #eee;
   z-index: 100;
 }
 
@@ -13,12 +12,10 @@
 }
 
 
-/* Logo */
 .logo img {
   height: 60px;
 }
 
-/* Desktop nav */
 .nav-links {
   display: flex;
   gap: 26px;
@@ -29,9 +26,6 @@
   gap: 24px;
 }
 
-
-
-
 .nav-links a {
   text-decoration: none;
   color: black;
@@ -41,17 +35,14 @@
 .nav-links a:hover{
   text-decoration: underline;
   color: black;
-
 }
 
-/* Icons */
 .actions {
   display: flex;
   gap: 14px;
   margin-right: 25px;
 }
 
-/* Mobile button */
 .menu-btn {
   display: none;
   background: none;
@@ -59,7 +50,6 @@
   cursor: pointer;
 }
 
-/* Mobile Menu */
 .mobile-menu {
   display: none;
   flex-direction: column;
@@ -72,7 +62,7 @@
   border-bottom: 1px solid #eee;
 }
 
-/* RESPONSIVE */
+
 @media (max-width: 768px) {
 
   .nav-links {

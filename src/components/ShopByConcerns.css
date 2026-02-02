@@ -4,7 +4,7 @@
 }
 
 .concerns-container {
-  max-width: 1200px;
+  max-width: 1250px;
   margin: auto;
   padding: 1px;
 }
@@ -16,7 +16,7 @@
   margin-bottom: 40px;
 
   h2 {
-    font-size: 12px;
+    font-size: 10px;
     font-weight:100;
     font-family:Arial, Helvetica, sans-serif;
 
@@ -104,16 +104,16 @@
 @media (min-width: 768px) {
 
   .concerns-section {
-    padding: 80px 0;
+    padding: 45px 0;
   }
 
   .concerns-header h2 {
-    font-size: 40px;
+    font-size: 30px;
   }
 
   .concerns-grid {
     grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
+    gap: 19px;
   }
 
   .card-title {
