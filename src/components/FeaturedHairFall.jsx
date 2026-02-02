@@ -20,7 +20,7 @@ const products = [
   },
   {
     id: 6,
-    name: "High Shine Conditioning Hair Colour - Dark Brown",
+    name: "High Shine Conditioning Hair",
     image:
       "https://bblunt.com/cdn/shop/files/1FOP_1.jpg?v=1753438944&width=600",
     hoverImage:
