@@ -3,45 +3,81 @@
   top: 0;
   background: white;
   z-index: 100;
+  border-bottom: 1px solid #eee;
 }
 
 .header-container {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: 10px 30px;
 }
 
 
-.logo img {
-  height: 60px;
-}
-
-.nav-links {
-  display: flex;
-  gap: 26px;
-}
 .left-section {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 25px;
 }
 
-.nav-links a {
-  text-decoration: none;
-  color: black;
-  font-weight: 760;
-  font-size: 15px;
+.logo img {
+  height: 55px;
 }
-.nav-links a:hover{
+
+
+.nav-links {
+  display: flex;
+  gap: 22px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  font-weight: 1000;
+  font-size: 14px;
+}
+
+.nav-item:hover {
   text-decoration: underline;
-  color: black;
 }
+
 
 .actions {
   display: flex;
-  gap: 14px;
-  margin-right: 25px;
+  align-items: center;
+  gap: 18px;
 }
+
+
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #ddd;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  font-size: 14px;
+  width: 160px;
+}
+
+
+
+.icon-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
 
 .menu-btn {
   display: none;
@@ -53,19 +89,26 @@
 .mobile-menu {
   display: none;
   flex-direction: column;
-  padding: 10px 20px;
   background: white;
+  padding: 15px 25px;
 }
 
 .mobile-menu a {
-  padding: 10px 0;
+  padding: 12px 0;
   border-bottom: 1px solid #eee;
+  text-decoration: none;
+  color: black;
+  font-weight: 600;
 }
 
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
 
   .nav-links {
+    display: none;
+  }
+
+  .search-box {
     display: none;
   }
 

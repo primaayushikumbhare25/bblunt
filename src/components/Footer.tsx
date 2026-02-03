@@ -1,5 +1,13 @@
 import { motion } from "framer-motion";
-import { Facebook, Instagram, Twitter, Youtube, Mail, Phone, MapPin } from "lucide-react";
+import {
+  Facebook,
+  Instagram,
+  Twitter,
+  Youtube,
+  Mail,
+  Phone,
+  MapPin,
+} from "lucide-react";
 
 const footerLinks = {
   shop: [
@@ -27,8 +35,10 @@ const footerLinks = {
 
 const Footer = () => {
   return (
-    <footer className="bg-foreground text-background">
-
+    <footer
+      className="bg-foreground text-background"
+      style={{ fontFamily: "Arial, Helvetica, sans-serif" }}
+    >
       {/* Main Footer */}
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8">
@@ -38,7 +48,8 @@ const Footer = () => {
               <span className="text-primary">B</span>BLUNT
             </a>
             <p className="text-background/70 text-sm mb-4">
-              Salon-inspired hair care products crafted with expert knowledge and premium ingredients.
+              Salon-inspired hair care products crafted with expert knowledge
+              and premium ingredients.
             </p>
             {/* Social Links */}
             <div className="flex gap-3">
@@ -60,7 +71,10 @@ const Footer = () => {
             <ul className="space-y-2">
               {footerLinks.shop.map((link) => (
                 <li key={link.name}>
-                  <a href={link.href} className="text-sm text-background/70 hover:text-primary transition-colors">
+                  <a
+                    href={link.href}
+                    className="text-sm text-background/70 hover:text-primary transition-colors"
+                  >
                     {link.name}
                   </a>
                 </li>
@@ -73,7 +87,10 @@ const Footer = () => {
             <ul className="space-y-2">
               {footerLinks.support.map((link) => (
                 <li key={link.name}>
-                  <a href={link.href} className="text-sm text-background/70 hover:text-primary transition-colors">
+                  <a
+                    href={link.href}
+                    className="text-sm text-background/70 hover:text-primary transition-colors"
+                  >
                     {link.name}
                   </a>
                 </li>
@@ -86,7 +103,10 @@ const Footer = () => {
             <ul className="space-y-2">
               {footerLinks.company.map((link) => (
                 <li key={link.name}>
-                  <a href={link.href} className="text-sm text-background/70 hover:text-primary transition-colors">
+                  <a
+                    href={link.href}
+                    className="text-sm text-background/70 hover:text-primary transition-colors"
+                  >
                     {link.name}
                   </a>
                 </li>
@@ -123,9 +143,15 @@ const Footer = () => {
               © 2025 BBlunt. All rights reserved.
             </p>
             <div className="flex gap-6 text-sm text-background/50">
-              <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-primary transition-colors">Terms of Service</a>
-              <a href="#" className="hover:text-primary transition-colors">Cookie Policy</a>
+              <a href="#" className="hover:text-primary transition-colors">
+                Privacy Policy
+              </a>
+              <a href="#" className="hover:text-primary transition-colors">
+                Terms of Service
+              </a>
+              <a href="#" className="hover:text-primary transition-colors">
+                Cookie Policy
+              </a>
             </div>
           </div>
         </div>

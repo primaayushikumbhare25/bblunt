@@ -1,74 +1,98 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, User, Menu, X, ShoppingCart } from "lucide-react";
+import { Search, User, Menu, X, ShoppingCart, ChevronDown } from "lucide-react";
 import "./Header.css";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navLinks = [
-    { name: "Product", href: "#" },
-    { name: "Hair Care", href: "#" },
-    { name: "Hair Colour", href: "#" },
-    { name: "Styling", href: "#" },
-    { name: "Combos", href: "#" },
-    { name: "Concerns", href: "#concerns" },
+    "Product",
+    "Hair Care",
+    "Hair Colour",
+    "Hair Styling",
+    "Salon",
   ];
 
   return (
     <header className="header">
       <div className="header-container">
-        {/* Mobile Menu Button */}
-        <button className="menu-btn" onClick={() => setIsMenuOpen(!isMenuOpen)}>
-          {isMenuOpen ? <X /> : <Menu />}
-        </button>
 
-        {/* Logo */}
-
+   
         <div className="left-section">
-          <motion.a className="logo">
+
+        
+          <button
+            className="menu-btn"
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+          >
+            {isMenuOpen ? <X /> : <Menu />}
+          </button>
+
+ 
+          <div className="logo">
             <img
               src="https://media4.ppl-media.com/static/purplle/img/landing-pages/b-blunt/bblunt-logo-new.png"
               alt="logo"
             />
-          </motion.a>
+          </div>
 
+         
           <nav className="nav-links">
-            {navLinks.map((link) => (
-              <a key={link.name} href={link.href}>
-                {link.name}
-              </a>
+            {navLinks.map((item) => (
+              <div className="nav-item" key={item}>
+                <span>{item}</span>
+                <ChevronDown size={16} />
+              </div>
             ))}
           </nav>
+
         </div>
 
-        {/* Right Icons */}
+       
         <div className="actions">
-          <Search />
-          <ShoppingCart />
-          <h2>Cart</h2>
-          <User />
-          <h2>Account</h2>
+
+        
+          <div className="search-box">
+            <Search size={18} />
+            <input
+              type="text"
+              placeholder="Search For Hair Care"
+            />
+          </div>
+
+          <div className="icon-group">
+            <ShoppingCart />
+            <span>Cart</span>
+          </div>
+
+          <div className="icon-group">
+            <User />
+            <span>Account</span>
+          </div>
+
         </div>
+
       </div>
 
-      {/* Mobile Menu */}
+     
       <AnimatePresence>
         {isMenuOpen && (
           <motion.div
             className="mobile-menu"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-          >
-            {navLinks.map((link) => (
-              <a key={link.name} href={link.href}>
-                {link.name}
+          //   initial={{ height: 0, opacity: 0 }}
+          //   animate={{ height: "auto", opacity: 1 }}
+          //   exit={{ height: 0, opacity: 0 }}
+             >
+            {navLinks.map((item) => (
+              <a key={item} href="#">
+                {item}
               </a>
             ))}
           </motion.div>
         )}
       </AnimatePresence>
+
     </header>
   );
 };
